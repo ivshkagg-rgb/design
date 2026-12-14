@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Площа прямокутної ділянки</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Площа ділянки</h1>
+      <p>Введіть довжину й ширину прямокутної ділянки в метрах.</p>
+    </header>
+    <div class="layout">
+      <form id="plot" novalidate>
+        <label for="length">Довжина, м</label>
+        <input id="length" value="30" inputmode="decimal" required aria-describedby="error">
+        <label for="width">Ширина, м</label>
+        <input id="width" value="20" inputmode="decimal" required aria-describedby="error">
+        <button type="submit">Обчислити площу</button>
+        <p id="error" role="alert"></p>
+      </form>
+      <figure>
+        <svg viewBox="0 0 400 230" role="img" aria-label="Схема прямокутної ділянки">
+          <defs>
+            <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse">
+              <path d="M 0,9 L 9,0" stroke="#71a995" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <g id="drawing">
+            <rect id="shape" fill="url(#hatch)" stroke="#145947" stroke-width="2.5"/>
+            <text id="top" text-anchor="middle"></text>
+            <text id="side" text-anchor="middle"></text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+    <section aria-label="Площа в різних одиницях" aria-live="polite">
+      <div>Квадратні метри<output id="m2" for="length width"></output></div>
+      <div>Сотки<output id="ares" for="length width"></output></div>
+      <div>Гектари<output id="ha" for="length width"></output></div>
+    </section>
+  </main>
+</body>
+</html>
